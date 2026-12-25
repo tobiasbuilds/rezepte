@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 }
 
 const { rezept } = Astro.props;
-const { titel, beschreibung, kategorie, tags, portionen, zeitMinuten, zutaten } = rezept.data;
+const { titel, beschreibung, kategorie, tags, portionen, ergebnis, zeitMinuten, zutaten, offen } = rezept.data;
 const quelle = rezept.data.quelle ? zerlegeQuelle(rezept.data.quelle) : undefined;
 const { Content } = await render(rezept);
 const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams({ [name]: wert })}`);
@@ -27,14 +27,21 @@ const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams
       )}
     </dl>
 
+    {offen && (
+      <aside class="offen" aria-labelledby="offen">
+        <h2 id="offen">Noch offen</h2>
+        <ul>{offen.map((o) => <li>{o}</li>)}</ul>
+      </aside>
+    )}
+
     <div class="rezept">
       <section class="zutaten" aria-labelledby="zutaten">
         <h2 id="zutaten">Zutaten</h2>
         <div class="portionen" data-original={portionen}>
-          <button type="button" data-schritt="-1" aria-label="Eine Portion weniger">−</button>
+          <button type="button" data-schritt="-1" aria-label="Weniger">−</button>
           <input id="portionen" type="number" inputmode="numeric" min="1" max="999" step="1" value={portionen} autocomplete="off" />
-          <button type="button" data-schritt="1" aria-label="Eine Portion mehr">+</button>
-          <label for="portionen">Portionen</label>
+          <button type="button" data-schritt="1" aria-label="Mehr">+</button>
+          <label for="portionen">{ergebnis}</label>
         </div>
         {zutaten.map((g) => (
           <>

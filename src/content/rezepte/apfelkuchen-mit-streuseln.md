@@ -1,7 +1,7 @@
 ---
 titel: Apfelkuchen mit Streuseln
 beschreibung: Mürbeteig, saftige Äpfel und Zimtstreusel, für eine Springform mit 26 cm.
-kategorie: Kuchen
+kategorie: Backen
 tags: [vegetarisch, Herbst]
 portionen: 12
 zeitMinuten: 95

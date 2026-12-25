@@ -74,6 +74,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .fakten dt { font-size: 1rem; color: var(--leise); }
 .fakten dd { margin: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 0 0.8rem; }
+.offen { margin: 0 0 2rem; padding: 1rem 1.25rem; border: 2px solid var(--akzent); border-radius: 0.75rem; }
+.offen h2 { font-size: 1.125rem; }
+.offen ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .rezept { display: grid; gap: 2.5rem; }
 .zutaten { background: var(--flaeche); border-radius: 0.75rem; padding: 1.25rem; }
 .zutaten ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
@@ -92,13 +95,15 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .portionen input { width: 4rem; text-align: center; font-weight: 650; appearance: textfield; }
 .portionen input::-webkit-inner-spin-button { display: none; }
 .zubereitung { font-size: 1.25rem; }
-.zubereitung > :is(p, ol) { max-width: 60ch; }
+.zubereitung > :is(p, ol, ul) { max-width: 60ch; }
 .zubereitung ol { list-style: none; counter-reset: schritt; margin: 1rem 0 0; padding: 0; }
 .zubereitung ol > li { counter-increment: schritt; position: relative; padding: 0 0 1.4rem 2.75rem; }
 .zubereitung ol > li::before {
   content: counter(schritt); position: absolute; left: 0; top: -0.1rem;
   font: 700 1.6rem/1.3 var(--schmuck); color: var(--akzent);
 }
+.zubereitung > ul { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 1.125rem; }
+.zubereitung > ul li { margin-bottom: 0.4rem; }
 .quelle { font-size: 1rem; color: var(--leise); overflow-wrap: anywhere; }
 
 @media (min-width: 50rem) {
@@ -114,6 +119,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .kopf, .filter, .portionen button, .fakten div:has(.tags) { display: none; }
   .fakten { margin: 0.75rem 0 1rem; }
   a { color: inherit; text-decoration: none; }
+  .offen { margin: 0 0 1rem; padding: 0.3cm 0.4cm; border-width: 1px; }
+  .zubereitung > ul { font-size: 11pt; }
   .rezept { display: grid; grid-template-columns: 7cm 1fr; gap: 1cm; align-items: start; }
   .zutaten { padding: 0; }
   .zutaten li { grid-template-columns: 2cm 1fr; padding: 0.15rem 0; break-inside: avoid; }

@@ -30,9 +30,10 @@ Dateiname: Titel in Kleinbuchstaben, `ä`→`ae`, `ö`→`oe`, `ü`→`ue`, `ß`
 ---
 titel: Beispielkuchen
 beschreibung: Ein Satz.              # optional
-kategorie: Kuchen
+kategorie: Backen                    # bisher: Frühstück, Kochen, Abendbrot, Backen
 tags: [vegetarisch, Herbst]          # leer: []
 portionen: 12                        # ganze Zahl
+ergebnis: Stücke                     # optional, was portionen zählt; Standard: Portionen
 zeitMinuten: 95                      # optional, Gesamtzeit
 quelle: "Oma Erna"                   # optional; auch "Name, https://..." oder nur eine URL
 zutaten:
@@ -42,12 +43,16 @@ zutaten:
       - { name: Ei, menge: 1 }
       - { name: "Butter, weich", menge: 0.5, einheit: EL }
       - { name: Salz nach Geschmack }
+offen:                               # optional, nur wenn etwas ungeklärt bleibt
+  - Die Backzeit fehlt.
 ---
 
 1. Erster Schritt.
 2. Zweiter Schritt.
 ```
 
+- `offen` nur nutzen, wenn eine Angabe trotz Nachfrage fehlt oder ein unvollständiges Rezept ausdrücklich gewünscht ist. Sobald sie geklärt ist, den Eintrag entfernen.
+- Zwischenüberschriften und Tipps im Text als `###`.
 - `menge` ist eine Zahl mit Punkt (`0.5`). Namen mit Komma in Anführungszeichen setzen.
 - Einheiten einheitlich: `g`, `kg`, `ml`, `l`, `EL`, `TL`, `Prise`, `Pck.`, `Bund`, `Zehe`, `Dose`. Stückzahlen ohne Einheit.
 - Spannen wie "2–3 Zehen": den kleineren Wert als `menge`, die Spanne in den Namen, z. B. `"Knoblauch (2–3 Zehen)"`.

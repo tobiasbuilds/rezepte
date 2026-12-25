@@ -1,7 +1,7 @@
 ---
 titel: Pfannkuchen
 beschreibung: Dünne Pfannkuchen aus der Pfanne, süß oder herzhaft gefüllt.
-kategorie: Hauptgericht
+kategorie: Kochen
 tags: [vegetarisch, schnell]
 portionen: 4
 zeitMinuten: 30

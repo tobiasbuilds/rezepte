@@ -52,7 +52,7 @@ const tags = sortiert(rezepte.flatMap((r) => r.data.tags));
           <h2>{data.titel}</h2>
           {data.beschreibung && <p>{data.beschreibung}</p>}
           <p class="meta">
-            {[data.kategorie, data.zeitMinuten && formatiereZeit(data.zeitMinuten)].filter(Boolean).join(', ')}
+            {[data.kategorie, data.zeitMinuten && formatiereZeit(data.zeitMinuten), data.offen && 'noch unvollständig'].filter(Boolean).join(', ')}
           </p>
         </a>
       </li>

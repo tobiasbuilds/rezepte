@@ -24,9 +24,13 @@ const rezepte = defineCollection({
     kategorie: text,
     tags: z.array(text),
     portionen: z.number().int().positive(),
+    // Was die Portionenzahl zählt, z. B. "Knödel"
+    ergebnis: text.default('Portionen'),
     zeitMinuten: z.number().int().positive().optional(),
     quelle: text.optional(),
     zutaten: z.array(zutatengruppe).min(1),
+    // Fehlende oder unklare Angaben, sichtbar auf der Rezeptseite
+    offen: z.array(text).min(1).optional(),
   }),
 });
 
