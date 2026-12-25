@@ -1,0 +1,126 @@
+:root {
+  --grund: #f7f9f7;
+  --flaeche: #e7eeea;
+  --text: #17211c;
+  --leise: #52615a;
+  --linie: #c6d2cb;
+  --akzent: #17644a;
+  --auf-akzent: #fff;
+  --schmuck: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --grund: #121815;
+    --flaeche: #202a25;
+    --text: #e8eeea;
+    --leise: #a3b2aa;
+    --linie: #37453e;
+    --akzent: #7fd0ae;
+    --auf-akzent: #0d1f17;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0 auto;
+  max-width: 62rem;
+  padding: 0 1.125rem 4rem;
+  background: var(--grund);
+  color: var(--text);
+  font: 1.125rem/1.55 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { font-family: var(--schmuck); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 8vw, 3.25rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.125rem; margin-top: 1.5rem; }
+a { color: var(--akzent); text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+button, input { font: inherit; color: inherit; }
+
+.kopf { padding: 0.75rem 0; margin-bottom: 1.5rem; }
+.kopf a { display: inline-block; padding: 0.5rem 0; font-family: var(--schmuck); font-weight: 600; text-decoration: none; }
+
+/* Startseite */
+.filter { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.suche span, legend { display: block; padding: 0; margin-bottom: 0.35rem; font-size: 1rem; color: var(--leise); }
+.suche input {
+  width: 100%; min-height: 3rem; padding: 0 0.9rem;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 0.5rem;
+}
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.auswahl { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.auswahl label { position: relative; cursor: pointer; }
+.auswahl input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.auswahl span {
+  display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem;
+  border: 1px solid var(--linie); border-radius: 0.5rem; font-size: 1rem;
+}
+.auswahl input:checked + span { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.auswahl input:focus-visible + span { outline: 3px solid var(--akzent); outline-offset: 2px; }
+.anzahl { margin: 1.5rem 0 0.5rem; color: var(--leise); font-size: 1rem; }
+.liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie); }
+.liste li { border-bottom: 1px solid var(--linie); }
+.liste a { display: block; padding: 1.1rem 0; color: inherit; text-decoration: none; }
+.liste a:hover h2 { color: var(--akzent); }
+.liste p { margin: 0.3rem 0 0; max-width: 60ch; }
+.liste .meta { color: var(--leise); font-size: 1rem; }
+#zuruecksetzen { background: none; border: 0; padding: 0.5rem 0; color: var(--akzent); text-decoration: underline; cursor: pointer; }
+
+/* Rezeptseite */
+.einleitung { max-width: 60ch; margin: 0.75rem 0 0; }
+.fakten { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1.25rem 0 2rem; }
+.fakten dt { font-size: 1rem; color: var(--leise); }
+.fakten dd { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 0 0.8rem; }
+.rezept { display: grid; gap: 2.5rem; }
+.zutaten { background: var(--flaeche); border-radius: 0.75rem; padding: 1.25rem; }
+.zutaten ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.zutaten li {
+  display: grid; grid-template-columns: 6rem 1fr; gap: 0.9rem;
+  padding: 0.5rem 0; border-bottom: 1px solid var(--linie);
+}
+.zutaten li:last-child { border-bottom: 0; }
+.menge { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.portionen { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 1rem; }
+.portionen button, .portionen input {
+  height: 3rem; border: 1px solid var(--linie); border-radius: 0.5rem; background: var(--grund);
+}
+.portionen button { width: 3rem; font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.portionen button:disabled { opacity: 0.4; cursor: default; }
+.portionen input { width: 4rem; text-align: center; font-weight: 650; appearance: textfield; }
+.portionen input::-webkit-inner-spin-button { display: none; }
+.zubereitung { font-size: 1.25rem; }
+.zubereitung > :is(p, ol) { max-width: 60ch; }
+.zubereitung ol { list-style: none; counter-reset: schritt; margin: 1rem 0 0; padding: 0; }
+.zubereitung ol > li { counter-increment: schritt; position: relative; padding: 0 0 1.4rem 2.75rem; }
+.zubereitung ol > li::before {
+  content: counter(schritt); position: absolute; left: 0; top: -0.1rem;
+  font: 700 1.6rem/1.3 var(--schmuck); color: var(--akzent);
+}
+.quelle { font-size: 1rem; color: var(--leise); overflow-wrap: anywhere; }
+
+@media (min-width: 50rem) {
+  .rezept { grid-template-columns: 21rem 1fr; gap: 3.5rem; align-items: start; }
+}
+
+@media print {
+  @page { margin: 1.5cm; }
+  :root { --grund: #fff; --flaeche: #fff; --text: #000; --leise: #333; --linie: #bbb; --akzent: #000; }
+  body { font-size: 11pt; padding: 0; max-width: none; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 14pt; }
+  .kopf, .filter, .portionen button, .fakten div:has(.tags) { display: none; }
+  .fakten { margin: 0.75rem 0 1rem; }
+  a { color: inherit; text-decoration: none; }
+  .rezept { display: grid; grid-template-columns: 7cm 1fr; gap: 1cm; align-items: start; }
+  .zutaten { padding: 0; }
+  .zutaten li { grid-template-columns: 2cm 1fr; padding: 0.15rem 0; break-inside: avoid; }
+  .portionen { margin: 0.4rem 0; }
+  .portionen input { width: auto; max-width: 3ch; height: auto; border: 0; padding: 0; text-align: left; }
+  .zubereitung { font-size: 11pt; }
+  .zubereitung ol > li { padding: 0 0 0.6rem 1.8rem; break-inside: avoid; }
+  .zubereitung ol > li::before { font-size: 13pt; }
+  .quelle a::after { content: ' (' attr(href) ')'; }
+}

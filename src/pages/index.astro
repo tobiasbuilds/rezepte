@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { alleRezepte, formatiereZeit, pfad } from '../lib/rezepte';
+
+const rezepte = await alleRezepte();
+const sortiert = (werte: string[]) => [...new Set(werte)].sort((a, b) => a.localeCompare(b, 'de'));
+const kategorien = sortiert(rezepte.map((r) => r.data.kategorie));
+const tags = sortiert(rezepte.flatMap((r) => r.data.tags));
+---
+
+<Layout>
+  <h1>Alle Rezepte</h1>
+
+  <form id="filter" class="filter" role="search" hidden>
+    <label class="suche">
+      <span>Suche</span>
+      <input type="search" name="suche" placeholder="Titel oder Zutat" autocomplete="off" />
+    </label>
+    <fieldset>
+      <legend>Kategorie</legend>
+      <div class="auswahl">
+        <label><input type="radio" name="kategorie" value="" checked /><span>Alle</span></label>
+        {kategorien.map((k) => <label><input type="radio" name="kategorie" value={k} /><span>{k}</span></label>)}
+      </div>
+    </fieldset>
+    {tags.length > 0 && (
+      <fieldset>
+        <legend>Tags</legend>
+        <div class="auswahl">
+          {tags.map((t) => <label><input type="checkbox" name="tag" value={t} /><span>{t}</span></label>)}
+        </div>
+      </fieldset>
+    )}
+  </form>
+
+  <p id="anzahl" class="anzahl" role="status">{rezepte.length} {rezepte.length === 1 ? 'Rezept' : 'Rezepte'}</p>
+
+  <ul class="liste">
+    {rezepte.map(({ id, data }) => (
+      <li
+        data-kategorie={data.kategorie}
+        data-tags={JSON.stringify(data.tags)}
+        data-suche={[
+          data.titel,
+          data.beschreibung,
+          data.kategorie,
+          ...data.tags,
+          ...data.zutaten.flatMap((g) => g.zutaten.map((z) => z.name)),
+        ].filter(Boolean).join(' ')}
+      >
+        <a href={pfad(`/rezept/${id}/`)}>
+          <h2>{data.titel}</h2>
+          {data.beschreibung && <p>{data.beschreibung}</p>}
+          <p class="meta">
+            {[data.kategorie, data.zeitMinuten && formatiereZeit(data.zeitMinuten)].filter(Boolean).join(', ')}
+          </p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p id="leer" hidden>Kein Rezept passt dazu. <button type="button" id="zuruecksetzen">Filter zurücksetzen</button></p>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filter')!;
+  const anzahl = document.querySelector<HTMLElement>('#anzahl')!;
+  const leer = document.querySelector<HTMLElement>('#leer')!;
+  const eintraege = [...document.querySelectorAll<HTMLElement>('.liste > li')];
+
+  // "Äpfel", "Aepfel" und "apfel" sollen sich gegenseitig finden.
+  const normalisiere = (s: string) =>
+    s.toLowerCase().replace(/ß/g, 'ss').replace(/([aou])e/g, '$1').normalize('NFD').replace(/\p{M}/gu, '');
+
+  const daten = eintraege.map((el) => ({
+    el,
+    kategorie: el.dataset.kategorie!,
+    tags: JSON.parse(el.dataset.tags!) as string[],
+    suche: normalisiere(el.dataset.suche!),
+  }));
+
+  function filtere() {
+    const f = new FormData(form);
+    const suche = String(f.get('suche') ?? '').trim();
+    const kategorie = String(f.get('kategorie') ?? '');
+    const tags = f.getAll('tag').map(String);
+    const worte = normalisiere(suche).split(/\s+/).filter(Boolean);
+
+    let treffer = 0;
+    for (const r of daten) {
+      const passt =
+        (!kategorie || r.kategorie === kategorie) &&
+        tags.every((t) => r.tags.includes(t)) &&
+        worte.every((w) => r.suche.includes(w));
+      r.el.hidden = !passt;
+      if (passt) treffer++;
+    }
+    anzahl.textContent = `${treffer} ${treffer === 1 ? 'Rezept' : 'Rezepte'}`;
+    leer.hidden = treffer > 0;
+
+    // Filter in der URL halten: teilbar, und "Zurück" vom Rezept stellt sie wieder her.
+    const q = new URLSearchParams();
+    if (suche) q.set('suche', suche);
+    if (kategorie) q.set('kategorie', kategorie);
+    tags.forEach((t) => q.append('tag', t));
+    history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+  }
+
+  function ausUrl() {
+    const q = new URLSearchParams(location.search);
+    form.querySelector<HTMLInputElement>('[name=suche]')!.value = q.get('suche') ?? '';
+    for (const el of form.querySelectorAll<HTMLInputElement>('[name=kategorie]')) {
+      el.checked = el.value === (q.get('kategorie') ?? '');
+    }
+    for (const el of form.querySelectorAll<HTMLInputElement>('[name=tag]')) {
+      el.checked = q.getAll('tag').includes(el.value);
+    }
+    filtere();
+  }
+
+  form.addEventListener('input', filtere);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.querySelector('#zuruecksetzen')!.addEventListener('click', () => {
+    history.replaceState(null, '', location.pathname);
+    ausUrl();
+  });
+  form.hidden = false;
+  // pageshow statt sofort: Browser stellen Formularwerte beim Zurückgehen erst spät wieder her.
+  addEventListener('pageshow', ausUrl);
+</script>

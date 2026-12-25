@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { pfad } from '../lib/rezepte';
+---
+
+<Layout titel="Nicht gefunden">
+  <h1>Seite nicht gefunden</h1>
+  <p>Das Rezept gibt es nicht oder es wurde umbenannt. <a href={pfad('/')}>Zu allen Rezepten</a></p>
+</Layout>

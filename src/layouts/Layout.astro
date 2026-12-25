@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '../styles/global.css';
+import { pfad } from '../lib/rezepte';
+
+interface Props {
+  titel?: string;
+  beschreibung?: string;
+}
+const { titel, beschreibung } = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href={pfad('/favicon.svg')} />
+    <title>{titel ? `${titel} – Familienrezepte` : 'Familienrezepte'}</title>
+    {beschreibung && <meta name="description" content={beschreibung} />}
+  </head>
+  <body>
+    <header class="kopf"><a href={pfad('/')}>Familienrezepte</a></header>
+    <main><slot /></main>
+  </body>
+</html>
