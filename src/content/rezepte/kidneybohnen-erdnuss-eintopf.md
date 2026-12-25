@@ -21,7 +21,7 @@ zutaten:
       - { name: Kidneybohnen, menge: 2, einheit: Dosen }
       - { name: Kreuzkümmel gemahlen, menge: 2, einheit: TL }
       - { name: Sambal Oelek, menge: 4, einheit: TL }
-      - { name: "Erdnussbutter (ca. 2 EL)", menge: 40, einheit: g }
+      - { name: Erdnussbutter, menge: 40, einheit: g }
       - { name: Wasser, menge: 200, einheit: ml }
       - { name: "Petersilie (optional)", menge: 40, einheit: g }
       - { name: Salz }
