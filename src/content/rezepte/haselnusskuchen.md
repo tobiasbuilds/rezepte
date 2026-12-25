@@ -1,11 +1,12 @@
 ---
 titel: Haselnusskuchen
-beschreibung: "Super einfach und genau deshalb genial."
+beschreibung: "Dieser Haselnusskuchen ist so einfach zu machen. Das macht ihn so genial!"
 kategorie: Backen
-tags: [vegan]
+tags: []
 portionen: 1
 ergebnis: Kuchen
 zeitMinuten: 80
+schwierigkeit: "super einfach"
 quelle: "Zucker & Jagdwurst"
 zutaten:
   - gruppe: Teig
@@ -24,7 +25,7 @@ zutaten:
     zutaten:
       - { name: vegane Zartbitterschokolade, menge: 125, einheit: g }
 offen:
-  - "Die Abkühlzeit fehlt und ist in der Gesamtzeit nicht enthalten."
+  - "Wie lange muss der Kuchen abkühlen? Das ist in der Gesamtzeit noch nicht enthalten."
 ---
 
 1. Den Backofen auf 180 °C Ober-/Unterhitze vorheizen.

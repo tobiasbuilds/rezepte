@@ -2,14 +2,14 @@
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { formatiereMenge } from '../../lib/mengen.ts';
-import { alleRezepte, formatiereZeit, pfad, zerlegeQuelle } from '../../lib/rezepte';
+import { alleRezepte, bearbeitenLink, formatiereZeit, istUnvollstaendig, pfad, zerlegeQuelle } from '../../lib/rezepte';
 
 export async function getStaticPaths() {
   return (await alleRezepte()).map((rezept) => ({ params: { id: rezept.id }, props: { rezept } }));
 }
 
 const { rezept } = Astro.props;
-const { titel, beschreibung, kategorie, tags, portionen, ergebnis, zeitMinuten, zutaten, offen } = rezept.data;
+const { titel, beschreibung, kategorie, tags, portionen, ergebnis, portionenHinweis, zeitMinuten, schwierigkeit, utensilien, zutaten, offen } = rezept.data;
 const quelle = rezept.data.quelle ? zerlegeQuelle(rezept.data.quelle) : undefined;
 const { Content } = await render(rezept);
 const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams({ [name]: wert })}`);
@@ -21,28 +21,36 @@ const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams
     {beschreibung && <p class="einleitung">{beschreibung}</p>}
     <dl class="fakten">
       {zeitMinuten && <div><dt>Zeit</dt><dd>{formatiereZeit(zeitMinuten)}</dd></div>}
+      {schwierigkeit && <div><dt>Schwierigkeit</dt><dd>{schwierigkeit}</dd></div>}
       <div><dt>Kategorie</dt><dd><a href={filterLink('kategorie', kategorie)}>{kategorie}</a></dd></div>
       {tags.length > 0 && (
         <div><dt>Tags</dt><dd class="tags">{tags.map((t) => <a href={filterLink('tag', t)}>{t}</a>)}</dd></div>
       )}
     </dl>
 
-    {offen && (
+    {istUnvollstaendig(rezept) && (
       <aside class="offen" aria-labelledby="offen">
-        <h2 id="offen">Noch offen</h2>
-        <ul>{offen.map((o) => <li>{o}</li>)}</ul>
+        <h2 id="offen">Noch unvollständig</h2>
+        <p>Alles mit <span class="platzhalter">?</span> tragen wir beim nächsten Kochen nach.</p>
+        {offen && <ul>{offen.map((o) => <li>{o}</li>)}</ul>}
+        <a class="bearbeiten" href={bearbeitenLink(rezept.id)}>Angaben eintragen</a>
       </aside>
     )}
 
     <div class="rezept">
       <section class="zutaten" aria-labelledby="zutaten">
         <h2 id="zutaten">Zutaten</h2>
+        {portionen === '?' ? (
+          <p><span class="platzhalter">?</span> {ergebnis}</p>
+        ) : (
         <div class="portionen" data-original={portionen}>
           <button type="button" data-schritt="-1" aria-label="Weniger">−</button>
           <input id="portionen" type="number" inputmode="numeric" min="1" max="999" step="1" value={portionen} autocomplete="off" />
           <button type="button" data-schritt="1" aria-label="Mehr">+</button>
           <label for="portionen">{ergebnis}</label>
         </div>
+        )}
+        {portionenHinweis && <p class="hinweis">{portionen !== '?' && `${portionen} ${ergebnis}: `}{portionenHinweis}</p>}
         {zutaten.map((g) => (
           <>
             {g.gruppe && <h3>{g.gruppe}</h3>}
@@ -50,17 +58,24 @@ const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams
               {g.zutaten.map((z) => (
                 <li>
                   <span class="menge">
-                    {z.menge !== undefined && (
+                    {z.menge === '?' && <span class="platzhalter">?</span>}
+                    {typeof z.menge === 'number' && (
                       <span data-menge={z.menge} data-einheit={z.einheit ?? ''}>{formatiereMenge(z.menge)}</span>
                     )}
                     {z.einheit && ` ${z.einheit}`}
                   </span>
-                  <span>{z.name}</span>
+                  <span class:list={{ platzhalter: z.name === '?' }}>{z.name}</span>
                 </li>
               ))}
             </ul>
           </>
         ))}
+        {utensilien && (
+          <>
+            <h3>Utensilien</h3>
+            <ul class="utensilien">{utensilien.map((u) => <li>{u}</li>)}</ul>
+          </>
+        )}
       </section>
 
       <section class="zubereitung" aria-labelledby="zubereitung">
@@ -77,34 +92,38 @@ const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams
 <script>
   import { skaliereMenge } from '../../lib/mengen.ts';
 
-  const rechner = document.querySelector<HTMLElement>('.portionen')!;
-  const eingabe = rechner.querySelector('input')!;
-  const minus = rechner.querySelector<HTMLButtonElement>('[data-schritt="-1"]')!;
-  const plus = rechner.querySelector<HTMLButtonElement>('[data-schritt="1"]')!;
-  const mengen = document.querySelectorAll<HTMLElement>('[data-menge]');
-  const original = Number(rechner.dataset.original);
-  const max = Number(eingabe.max);
-  let aktuell = original;
+  const rechner = document.querySelector<HTMLElement>('.portionen');
+  if (rechner) starte(rechner);
 
-  function setze(neu: number) {
-    aktuell = neu;
-    minus.disabled = neu <= 1;
-    plus.disabled = neu >= max;
-    for (const el of mengen) {
-      el.textContent = skaliereMenge(Number(el.dataset.menge), el.dataset.einheit!, original, neu);
+  function starte(rechner: HTMLElement) {
+    const eingabe = rechner.querySelector('input')!;
+    const minus = rechner.querySelector<HTMLButtonElement>('[data-schritt="-1"]')!;
+    const plus = rechner.querySelector<HTMLButtonElement>('[data-schritt="1"]')!;
+    const mengen = document.querySelectorAll<HTMLElement>('[data-menge]');
+    const original = Number(rechner.dataset.original);
+    const max = Number(eingabe.max);
+    let aktuell = original;
+
+    function setze(neu: number) {
+      aktuell = neu;
+      minus.disabled = neu <= 1;
+      plus.disabled = neu >= max;
+      for (const el of mengen) {
+        el.textContent = skaliereMenge(Number(el.dataset.menge), el.dataset.einheit!, original, neu);
+      }
     }
-  }
 
-  for (const knopf of [minus, plus]) {
-    knopf.addEventListener('click', () => {
-      setze(Math.min(max, Math.max(1, aktuell + Number(knopf.dataset.schritt))));
-      eingabe.value = String(aktuell);
+    for (const knopf of [minus, plus]) {
+      knopf.addEventListener('click', () => {
+        setze(Math.min(max, Math.max(1, aktuell + Number(knopf.dataset.schritt))));
+        eingabe.value = String(aktuell);
+      });
+    }
+    // Während des Tippens (leer, 0 ...) bleiben die letzten gültigen Mengen stehen.
+    eingabe.addEventListener('input', () => {
+      const wert = eingabe.valueAsNumber;
+      if (Number.isInteger(wert) && wert >= 1 && wert <= max) setze(wert);
     });
+    eingabe.addEventListener('change', () => (eingabe.value = String(aktuell)));
   }
-  // Während des Tippens (leer, 0 ...) bleiben die letzten gültigen Mengen stehen.
-  eingabe.addEventListener('input', () => {
-    const wert = eingabe.valueAsNumber;
-    if (Number.isInteger(wert) && wert >= 1 && wert <= max) setze(wert);
-  });
-  eingabe.addEventListener('change', () => (eingabe.value = String(aktuell)));
 </script>

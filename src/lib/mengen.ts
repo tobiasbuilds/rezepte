@@ -2,7 +2,7 @@
 
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2, useGrouping: false });
 
-export const formatiereMenge = (menge: number): string => zahl.format(menge);
+export const formatiereMenge = (menge: number | '?'): string => (menge === '?' ? '?' : zahl.format(menge));
 
 function schrittweite(menge: number, einheit: string): number {
   switch (einheit.toLowerCase()) {

@@ -1,23 +1,24 @@
 ---
 titel: Fischstäbchen mit Kartoffelpüree und Spinat
-beschreibung: "Ein Gericht aus der Kindheit, einfach genial."
+beschreibung: "Dieses Gericht ist ein Gericht der Kindheit. Es ist einfach genial!"
 kategorie: Kochen
-tags: [vegan]
+tags: []
 portionen: 2
+zeitMinuten: "?"
+schwierigkeit: "kochen einfach, abschmecken mittel"
 zutaten:
   - zutaten:
-      - { name: "vegane Fischstäbchen, z. B. Vantastic Fish Fingers" }
+      - { name: "vegane Fischstäbchen, z. B. Vantastic Fish Fingers", menge: "?" }
       - { name: "veganer Würzspinat (1 Packung)", menge: 550, einheit: g }
   - gruppe: Kartoffelpüree
     zutaten:
-      - { name: mehligkochende Kartoffeln }
-      - { name: Rama }
-      - { name: Hafermilch }
+      - { name: mehligkochende Kartoffeln, menge: "?" }
+      - { name: Rama, menge: "?" }
+      - { name: Hafermilch, menge: "?" }
       - { name: Muskatnuss }
 offen:
-  - "Die Mengen für Fischstäbchen, Kartoffeln, Rama und Hafermilch fehlen."
-  - "Die Zubereitung fehlt ab dem Kochen der Kartoffeln."
-  - "Zeit und Quelle fehlen."
+  - "Woher stammt das Rezept?"
 ---
 
 1. Kartoffeln schälen und in Stücke schneiden.
+2. ?

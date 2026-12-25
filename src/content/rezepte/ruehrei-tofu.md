@@ -1,11 +1,12 @@
 ---
 titel: Rührei-Tofu
-beschreibung: "Schmeckt am besten auf Brot oder Brötchen mit Butter und Sim Salami."
+beschreibung: "Das schmeckt am besten auf Brot oder Brötchen mit Sim Salami und Butter! Bon appetit!"
 kategorie: Frühstück
-tags: [vegan, schnell]
+tags: [schnell]
 portionen: 1
 ergebnis: Pfanne
 zeitMinuten: 10
+schwierigkeit: "einfach"
 quelle: "Cazooka"
 zutaten:
   - zutaten:

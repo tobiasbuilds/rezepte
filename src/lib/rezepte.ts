@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 const basis = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -19,7 +19,24 @@ export async function alleRezepte() {
   return rezepte.sort((a, b) => a.data.titel.localeCompare(b.data.titel, 'de'));
 }
 
-export function formatiereZeit(minuten: number): string {
+/** Enthält das Rezept noch Platzhalter ("?") oder offene Fragen? */
+export function istUnvollstaendig({ data, body }: CollectionEntry<'rezepte'>): boolean {
+  return (
+    !!data.offen ||
+    data.portionen === '?' ||
+    data.zeitMinuten === '?' ||
+    data.schwierigkeit === '?' ||
+    data.zutaten.some((g) => g.zutaten.some((z) => z.menge === '?' || z.name === '?')) ||
+    /^\d+\.\s+\?\s*$/m.test(body ?? '')
+  );
+}
+
+/** Öffnet die Rezeptdatei direkt im GitHub-Editor. */
+export const bearbeitenLink = (id: string): string =>
+  `https://github.com/tobiasbuilds/rezepte/edit/main/src/content/rezepte/${id}.md`;
+
+export function formatiereZeit(minuten: number | '?'): string {
+  if (minuten === '?') return '?';
   const h = Math.floor(minuten / 60);
   const min = minuten % 60;
   return [h && `${h} Std.`, min && `${min} Min.`].filter(Boolean).join(' ');

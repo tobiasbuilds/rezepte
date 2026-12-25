@@ -65,6 +65,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .liste a { display: block; padding: 1.1rem 0; color: inherit; text-decoration: none; }
 .liste a:hover h2 { color: var(--akzent); }
 .liste p { margin: 0.3rem 0 0; max-width: 60ch; }
+.liste a > p:not(.meta) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .liste .meta { color: var(--leise); font-size: 1rem; }
 #zuruecksetzen { background: none; border: 0; padding: 0.5rem 0; color: var(--akzent); text-decoration: underline; cursor: pointer; }
 
@@ -76,6 +77,13 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 0 0.8rem; }
 .offen { margin: 0 0 2rem; padding: 1rem 1.25rem; border: 2px solid var(--akzent); border-radius: 0.75rem; }
 .offen h2 { font-size: 1.125rem; }
+.offen p { margin: 0.4rem 0 0; }
+.bearbeiten { display: inline-block; padding: 0.6rem 0 0.2rem; }
+.platzhalter {
+  display: inline-block; min-width: 1.6em; padding: 0 0.4em; text-align: center; font-weight: 650;
+  border: 2px dashed var(--akzent); border-radius: 0.35rem; color: var(--akzent);
+}
+.hinweis { margin: 0 0 1rem; color: var(--leise); font-size: 1rem; }
 .offen ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .rezept { display: grid; gap: 2.5rem; }
 .zutaten { background: var(--flaeche); border-radius: 0.75rem; padding: 1.25rem; }
@@ -85,6 +93,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   padding: 0.5rem 0; border-bottom: 1px solid var(--linie);
 }
 .zutaten li:last-child { border-bottom: 0; }
+.zutaten .utensilien li { display: block; }
 .menge { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
 .portionen { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 1rem; }
 .portionen button, .portionen input {
@@ -116,7 +125,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   body { font-size: 11pt; padding: 0; max-width: none; }
   h1 { font-size: 22pt; }
   h2 { font-size: 14pt; }
-  .kopf, .filter, .portionen button, .fakten div:has(.tags) { display: none; }
+  .kopf, .filter, .bearbeiten, .portionen button, .fakten div:has(.tags) { display: none; }
   .fakten { margin: 0.75rem 0 1rem; }
   a { color: inherit; text-decoration: none; }
   .offen { margin: 0 0 1rem; padding: 0.3cm 0.4cm; border-width: 1px; }

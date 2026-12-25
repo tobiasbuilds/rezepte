@@ -1,9 +1,15 @@
 ---
 titel: Grünkohl-Eintopf
-beschreibung: "Braucht etwas Zeit, lohnt sich aber. Perfekt für ein Wochenende in der Grünkohlzeit."
+beschreibung: "Ein wunderbares Gericht, welches zur Grünkohlzeit nicht fehlen darf. Die Kochzeit ist relativ lang, aber es lohnt sich. Perfekt für Wochenenden."
 kategorie: Kochen
-tags: [vegan]
+tags: []
 portionen: 4
+portionenHinweis: "2 Personen über 2 Tage"
+zeitMinuten: "?"
+schwierigkeit: "einfach, wenn man alles vorbereitet; mittel, wenn man gleichzeitig kocht und schnippelt"
+utensilien:
+  - "1 großer Topf"
+  - "1 Pfanne"
 quelle: "anonym, Chefkoch"
 zutaten:
   - zutaten:
@@ -20,7 +26,6 @@ zutaten:
 offen:
   - "Passen 3 EL Gemüsebrühe zu 400 ml Wasser?"
   - "Wann kommt die Rama hinein? In der Zubereitung wird sie nicht erwähnt."
-  - "Die Gesamtzeit fehlt. Allein das Köcheln dauert 80 Minuten."
 ---
 
 1. Zwiebeln klein schneiden und in einem großen Topf in etwas Öl anschwitzen.

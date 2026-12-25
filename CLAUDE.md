@@ -1,7 +1,7 @@
 # Familienrezepte
 
 Statische Rezept-Website mit Astro, live unter https://tobiasbuilds.github.io/rezepte/.
-Alle sichtbaren Texte sind auf Deutsch. Repo und Website sind öffentlich: keine privaten Daten eintragen.
+Alle sichtbaren Texte sind auf Deutsch. Alle Rezepte sind vegan, das steht auf der Startseite: kein Tag "vegan" nötig, und bei nicht veganen Zutaten nachfragen. Repo und Website sind öffentlich: keine privaten Daten eintragen.
 
 - `src/content/rezepte/*.md`: ein Rezept pro Datei
 - `src/content.config.ts`: Zod-Schema, maßgeblich für das Format
@@ -29,12 +29,15 @@ Dateiname: Titel in Kleinbuchstaben, `ä`→`ae`, `ö`→`oe`, `ü`→`ue`, `ß`
 ```markdown
 ---
 titel: Beispielkuchen
-beschreibung: Ein Satz.              # optional
+beschreibung: "Ein paar Worte"       # optional, persönlicher Ton; Worte der Familie möglichst übernehmen
 kategorie: Backen                    # bisher: Frühstück, Kochen, Abendbrot, Backen
-tags: [vegetarisch, Herbst]          # leer: []
+tags: [schnell, Herbst]              # leer: []
 portionen: 12                        # ganze Zahl
 ergebnis: Stücke                     # optional, was portionen zählt; Standard: Portionen
+portionenHinweis: "2 Personen über 2 Tage"  # optional
 zeitMinuten: 95                      # optional, Gesamtzeit
+schwierigkeit: einfach               # optional, freier Text, bitte nach Möglichkeit angeben
+utensilien: [1 Wok, 1 Reiskocher]    # optional
 quelle: "Oma Erna"                   # optional; auch "Name, https://..." oder nur eine URL
 zutaten:
   - gruppe: Teig                     # optional; ohne Gruppen: ein Eintrag ohne "gruppe"
@@ -44,14 +47,15 @@ zutaten:
       - { name: "Butter, weich", menge: 0.5, einheit: EL }
       - { name: Salz nach Geschmack }
 offen:                               # optional, nur wenn etwas ungeklärt bleibt
-  - Die Backzeit fehlt.
+  - Wann kommt die Butter hinein?
 ---
 
 1. Erster Schritt.
 2. Zweiter Schritt.
 ```
 
-- `offen` nur nutzen, wenn eine Angabe trotz Nachfrage fehlt oder ein unvollständiges Rezept ausdrücklich gewünscht ist. Sobald sie geklärt ist, den Eintrag entfernen.
+- Platzhalter: Fehlt eine Angabe trotz Nachfrage, `"?"` eintragen (mit Anführungszeichen), möglich bei `menge`, `portionen`, `zeitMinuten`, `schwierigkeit`, Zutatennamen und als Schritt (`2. ?`). Fragen, die nicht in ein Feld passen, kommen in `offen`. Beides zeigt die Seite als "Noch unvollständig" mit Link zum Bearbeiten.
+- Nennt jemand eine fehlende Angabe ("beim Curry waren es 300 g Reis"), das `"?"` ersetzen oder den `offen`-Eintrag entfernen und wie oben bauen und veröffentlichen.
 - Zwischenüberschriften und Tipps im Text als `###`.
 - `menge` ist eine Zahl mit Punkt (`0.5`). Namen mit Komma in Anführungszeichen setzen.
 - Einheiten einheitlich: `g`, `kg`, `ml`, `l`, `EL`, `TL`, `Prise`, `Pck.`, `Bund`, `Zehe`, `Dose`. Stückzahlen ohne Einheit.

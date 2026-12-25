@@ -1,16 +1,21 @@
 ---
 titel: Curry
-beschreibung: "Schnelles Wohlfühlessen, das viele Variationen erlaubt."
+beschreibung: "Ein leckeres schnelles Komfort-Food, das viele Variationen erlaubt."
 kategorie: Kochen
-tags: [vegan, schnell]
+tags: [schnell]
 portionen: 4
 zeitMinuten: 30
+schwierigkeit: "einfach"
+utensilien:
+  - "1 Reiskocher"
+  - "1 Wok"
+  - "1 Brett und Messer"
 quelle: "Carlo Mc Cool"
 zutaten:
   - zutaten:
-      - { name: Reis }
+      - { name: Reis, menge: "?" }
       - { name: Möhren, menge: 4 }
-      - { name: Tiefkühl-Brokkoli }
+      - { name: Tiefkühl-Brokkoli, menge: "?" }
       - { name: Zwiebeln, menge: 2 }
       - { name: "Tofu (300–400 g)", menge: 1, einheit: Pck. }
       - { name: Panang-Currypaste, menge: 45, einheit: g }
@@ -19,9 +24,6 @@ zutaten:
       - { name: vegane Fischsoße, menge: 2, einheit: EL }
       - { name: "Palmzucker (ca. 1 EL)", menge: 12.5, einheit: g }
       - { name: Erdnussöl zum Braten }
-offen:
-  - "Die Reismenge fehlt."
-  - "Die Menge Brokkoli fehlt."
 ---
 
 1. Reis kochen. Gemüse klein schneiden und den Tofu in flache Dreiecke oder Rechtecke schneiden.

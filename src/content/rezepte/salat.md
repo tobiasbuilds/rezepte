@@ -1,31 +1,32 @@
 ---
 titel: Salat
-beschreibung: "Salat geht immer: eine kleine Erinnerung, was alles hineinpasst."
+beschreibung: "Salat geht immer! Hier eine kleine Erinnerung, wie man einen leckeren Salat macht."
 kategorie: Abendbrot
-tags: [vegan, schnell]
+tags: [schnell]
 portionen: 1
 ergebnis: Schüssel
 zeitMinuten: 10
+schwierigkeit: "einfach"
 quelle: "Cazooka"
 zutaten:
   - zutaten:
-      - { name: Salat }
-      - { name: Gurke }
-      - { name: Kichererbsen }
-      - { name: vegane Maultaschen }
-      - { name: vegane Schnitzel }
-      - { name: veganer Weißkäse }
+      - { name: Salat, menge: "?" }
+      - { name: Gurke, menge: "?" }
+      - { name: Kichererbsen, menge: "?" }
+      - { name: vegane Maultaschen, menge: "?" }
+      - { name: vegane Schnitzel, menge: "?" }
+      - { name: veganer Weißkäse, menge: "?" }
       - { name: nach Belieben Paprika }
       - { name: nach Belieben anderes Gemüse }
   - gruppe: Soße
     zutaten:
-      - { name: vegane Mayonnaise }
+      - { name: vegane Mayonnaise, menge: "?" }
       - { name: Pfeffer }
       - { name: Salatgewürze }
       - { name: Wasser }
 offen:
-  - "Alle Mengen und die Portionen fehlen."
-  - "Welche Salatgewürze?"
+  - "Für wie viele Personen reicht eine Schüssel?"
+  - "Welche Salatgewürze kommen in die Soße?"
   - "In der Soße fehlt noch mindestens eine Zutat."
 ---
 

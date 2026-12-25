@@ -1,11 +1,12 @@
 ---
 titel: Käsekuchen mit Mohn und Streuseln
-beschreibung: "Am besten einen Tag vorher backen: Über Nacht gekühlt schmeckt er am besten."
+beschreibung: "Dieser Kuchen schmeckt wunderbar zu einer Tasse Happyccino! Backe den Kuchen einen Tag, bevor du ihn essen möchtest. Am besten schmeckt er, wenn er über Nacht im Kühlschrank war und kalt serviert wird!"
 kategorie: Backen
-tags: [vegan]
+tags: []
 portionen: 1
 ergebnis: Kuchen
 zeitMinuten: 330
+schwierigkeit: "mittel"
 quelle: "Bianca Zapatka"
 zutaten:
   - gruppe: Teig und Streusel

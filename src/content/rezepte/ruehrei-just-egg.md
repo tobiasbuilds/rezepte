@@ -1,17 +1,17 @@
 ---
 titel: Rührei „Just Egg“
-beschreibung: "Rührei aus einer veganen Ei-Alternative auf Mungobohnenbasis."
+beschreibung: "Mit Just Egg (einer veganen Ei-Alternative aus Mungobohnen) kannst du fast alles machen, zum Beispiel Rührei."
 kategorie: Frühstück
-tags: [vegan, schnell]
+tags: [schnell]
 portionen: 1
 ergebnis: Pfanne
+zeitMinuten: "?"
 zutaten:
   - zutaten:
-      - { name: Just Egg }
+      - { name: Just Egg, menge: "?" }
       - { name: Fett für die Pfanne }
 offen:
-  - "Die Menge Just Egg fehlt."
-  - "Zeit und Portionen fehlen."
+  - "Für wie viele Personen reicht eine Pfanne?"
 ---
 
 1. Eine Pfanne einfetten und heiß werden lassen, dann Just Egg hineingeben.

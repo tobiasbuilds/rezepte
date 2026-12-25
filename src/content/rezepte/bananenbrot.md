@@ -1,11 +1,12 @@
 ---
 titel: Bananenbrot
-beschreibung: "Gibt viel Energie, auch als zusätzliche Mahlzeit oder für unterwegs."
+beschreibung: "Das Bananenbrot versorgt dich mit der nötigen Energie, die du brauchst. Wir benutzen hier sehr hochwertige Zutaten, wodurch es richtig gut für Geist, Körper und Seele ist :) Es eignet sich außerdem perfekt als zusätzliche Mahlzeit für Kalorienüberschuss oder auch unterwegs, wenn es mal nichts zu essen gibt."
 kategorie: Backen
-tags: [vegan]
+tags: []
 portionen: 1
 ergebnis: Bananenbrot
 zeitMinuten: 75
+schwierigkeit: "einfach"
 quelle: "veggie-einhorn"
 zutaten:
   - zutaten:

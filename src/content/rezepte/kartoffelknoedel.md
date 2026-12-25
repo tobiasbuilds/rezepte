@@ -1,10 +1,12 @@
 ---
 titel: Kartoffelknödel
-beschreibung: "Von Hand geformt, eine gute Beilage für ein Festmahl."
+beschreibung: "Es macht Spaß, die Kartoffelknödel mit den Händen zu formen. Eignet sich gut mit (veganer) Ente für ein Festmahl."
 kategorie: Kochen
-tags: [vegan]
+tags: []
 portionen: 8
 ergebnis: Knödel
+zeitMinuten: "?"
+schwierigkeit: "einfach"
 quelle: "inspiriert von Bianca Zapatka"
 zutaten:
   - zutaten:
@@ -15,7 +17,7 @@ zutaten:
       - { name: Muskat, menge: 1, einheit: Prise }
       - { name: Salz für das Kochwasser }
 offen:
-  - "Die Gesamtzeit ist unklar: Angegeben waren 20 Minuten Kochzeit, laut Schritten sind es 40 bis 50."
+  - "Welche Utensilien? Auf der alten Seite standen Reiskocher und Wok, vermutlich aus dem Curry kopiert."
 ---
 
 1. Kartoffeln 20 bis 30 Minuten in Salzwasser kochen. Entweder vorher schälen oder nach dem Abgießen sofort pellen.

@@ -1,10 +1,15 @@
 ---
 titel: Spicy-Tomaten-Nudeln
-beschreibung: "Nudeln mit Tomatensoße, durch Gochujang auf ein höheres Level gehoben."
+beschreibung: "Nudeln mit Tomatensoße mal anders. Die Nudeln werden mithilfe von Gochujang auf ein höheres Level gehoben."
 kategorie: Kochen
-tags: [vegan, schnell]
+tags: [schnell]
 portionen: 4
 zeitMinuten: 25
+schwierigkeit: "einfach"
+utensilien:
+  - "1 großer Topf für die Nudeln"
+  - "1 Wok für die Tomatensoße"
+  - "1 Pfanne für die Schnitzel"
 quelle: "inspiriert von Ischtar"
 zutaten:
   - zutaten:
@@ -14,7 +19,7 @@ zutaten:
   - gruppe: Soße
     zutaten:
       - { name: Zwiebeln, menge: 2 }
-      - { name: Knoblauch, menge: 4 }
+      - { name: Knoblauch, menge: 4, einheit: Zehen }
       - { name: Tomatenmark, menge: 6, einheit: EL }
       - { name: "Gochujang (1–2 EL, je nach Schärfe)", menge: 1, einheit: EL }
       - { name: Cherrytomaten, menge: 2, einheit: Pck. }
@@ -24,8 +29,6 @@ zutaten:
       - { name: Paprikapulver, menge: 1, einheit: Prise }
       - { name: vegane Sahne, menge: 0.5, einheit: Pck. }
       - { name: Öl zum Braten }
-offen:
-  - "Sind mit 4 Knoblauch Zehen gemeint?"
 ---
 
 1. Zwiebeln, Knoblauch, Cherrytomaten und getrocknete Tomaten klein schneiden.

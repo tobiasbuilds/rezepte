@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { alleRezepte, formatiereZeit, pfad } from '../lib/rezepte';
+import { alleRezepte, formatiereZeit, istUnvollstaendig, pfad } from '../lib/rezepte';
 
 const rezepte = await alleRezepte();
 const sortiert = (werte: string[]) => [...new Set(werte)].sort((a, b) => a.localeCompare(b, 'de'));
@@ -10,6 +10,7 @@ const tags = sortiert(rezepte.flatMap((r) => r.data.tags));
 
 <Layout>
   <h1>Alle Rezepte</h1>
+  <p class="einleitung">Unsere Rezepte zum Mitkochen. <strong>Hier ist alles vegan.</strong></p>
 
   <form id="filter" class="filter" role="search" hidden>
     <label class="suche">
@@ -36,8 +37,9 @@ const tags = sortiert(rezepte.flatMap((r) => r.data.tags));
   <p id="anzahl" class="anzahl" role="status">{rezepte.length} {rezepte.length === 1 ? 'Rezept' : 'Rezepte'}</p>
 
   <ul class="liste">
-    {rezepte.map(({ id, data }) => (
-      <li
+    {rezepte.map((rezept) => {
+      const { id, data } = rezept;
+      return <li
         data-kategorie={data.kategorie}
         data-tags={JSON.stringify(data.tags)}
         data-suche={[
@@ -52,11 +54,16 @@ const tags = sortiert(rezepte.flatMap((r) => r.data.tags));
           <h2>{data.titel}</h2>
           {data.beschreibung && <p>{data.beschreibung}</p>}
           <p class="meta">
-            {[data.kategorie, data.zeitMinuten && formatiereZeit(data.zeitMinuten), data.offen && 'noch unvollständig'].filter(Boolean).join(', ')}
+            {[
+              data.kategorie,
+              data.zeitMinuten && data.zeitMinuten !== '?' && formatiereZeit(data.zeitMinuten),
+              data.schwierigkeit !== '?' && data.schwierigkeit,
+              istUnvollstaendig(rezept) && 'noch unvollständig',
+            ].filter(Boolean).join(', ')}
           </p>
         </a>
-      </li>
-    ))}
+      </li>;
+    })}
   </ul>
   <p id="leer" hidden>Kein Rezept passt dazu. <button type="button" id="zuruecksetzen">Filter zurücksetzen</button></p>
 </Layout>
