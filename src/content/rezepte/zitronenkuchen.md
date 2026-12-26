@@ -17,7 +17,7 @@ quelle: "Einfach Kochen (von uns angepasst), https://www.einfachkochen.de/rezept
 zutaten:
   - gruppe: Teig
     zutaten:
-      - { name: "Zitronen (3–4, für Abrieb und Saft)", menge: 3 }
+      - { name: "Zitronen für Abrieb und Saft", menge: 3 }
       - { name: "Weizenmehl (Type 405 oder 550) oder Dinkelmehl 630", menge: 300, einheit: g }
       - { name: Zucker, menge: 180, einheit: g }
       - { name: Backpulver, menge: 1, einheit: Pck. }
@@ -44,6 +44,7 @@ zutaten:
 
 ### Tipps
 
+- Bei kleinen Zitronen braucht es pro Kuchen eine mehr.
 - Luftdicht und kühl hält er sich 3 bis 4 Tage. Durchgezogen schmeckt er noch saftiger.
 - Als Muffins reichen etwa 25 Minuten Backzeit.
 - Glutenfrei: Das Mehl 1:1 durch eine glutenfreie Mischung ersetzen.
