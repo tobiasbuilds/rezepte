@@ -1,5 +1,5 @@
 ---
-titel: Kidneybohnen-Erdnuss-Eintopf
+titel: "Afrikanisch: Kidneybohnen-Erdnuss-Eintopf"
 beschreibung: "Super einfach und schön erdnussig, mit Reis dazu. Unsere Version mit mehr Bohnen und weniger Wasser."
 kategorie: Kochen
 tags: [schnell]
