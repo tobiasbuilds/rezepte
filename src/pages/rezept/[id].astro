@@ -1,8 +1,10 @@
 ---
 import { render } from 'astro:content';
+import Dauer from '../../components/Dauer.astro';
 import Layout from '../../layouts/Layout.astro';
 import { formatiereMenge } from '../../lib/mengen.ts';
-import { alleRezepte, bearbeitenLink, formatiereZeit, istUnvollstaendig, pfad, zerlegeQuelle } from '../../lib/rezepte';
+import { motivFuer } from '../../lib/motive';
+import { alleRezepte, bearbeitenLink, istUnvollstaendig, pfad, zerlegeQuelle } from '../../lib/rezepte';
 
 export async function getStaticPaths() {
   return (await alleRezepte()).map((rezept) => ({ params: { id: rezept.id }, props: { rezept } }));
@@ -11,22 +13,29 @@ export async function getStaticPaths() {
 const { rezept } = Astro.props;
 const { titel, beschreibung, kategorie, tags, portionen, ergebnis, portionenHinweis, zeitMinuten, schwierigkeit, utensilien, zutaten, offen } = rezept.data;
 const quelle = rezept.data.quelle ? zerlegeQuelle(rezept.data.quelle) : undefined;
+const motiv = motivFuer(rezept.id, kategorie);
 const { Content } = await render(rezept);
 const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams({ [name]: wert })}`);
 ---
 
 <Layout titel={titel} beschreibung={beschreibung}>
   <article>
-    <h1>{titel}</h1>
-    {beschreibung && <p class="einleitung">{beschreibung}</p>}
-    <dl class="fakten">
-      {zeitMinuten && <div><dt>Zeit</dt><dd>{formatiereZeit(zeitMinuten)}</dd></div>}
-      {schwierigkeit && <div><dt>Schwierigkeit</dt><dd>{schwierigkeit}</dd></div>}
-      <div><dt>Kategorie</dt><dd><a href={filterLink('kategorie', kategorie)}>{kategorie}</a></dd></div>
-      {tags.length > 0 && (
-        <div><dt>Tags</dt><dd class="tags">{tags.map((t) => <a href={filterLink('tag', t)}>{t}</a>)}</dd></div>
-      )}
-    </dl>
+    <header class="held" style={`--farbe: ${motiv.farbe}`}>
+      <svg viewBox="0 0 100 100" aria-hidden="true" set:html={motiv.svg} />
+      <div class="blatt">
+        {typeof zeitMinuten === 'number' && <Dauer minuten={zeitMinuten} />}
+        <h1>{titel}</h1>
+        {beschreibung && <p class="einleitung">{beschreibung}</p>}
+        <dl class="fakten">
+          {zeitMinuten === '?' && <div><dt>Zeit</dt><dd>?</dd></div>}
+          {schwierigkeit && <div><dt>Schwierigkeit</dt><dd>{schwierigkeit}</dd></div>}
+          <div><dt>Kategorie</dt><dd><a href={filterLink('kategorie', kategorie)}>{kategorie}</a></dd></div>
+          {tags.length > 0 && (
+            <div><dt>Tags</dt><dd class="tags">{tags.map((t) => <a href={filterLink('tag', t)}>{t}</a>)}</dd></div>
+          )}
+        </dl>
+      </div>
+    </header>
 
     {istUnvollstaendig(rezept) && (
       <aside class="offen" aria-labelledby="offen">
@@ -38,7 +47,7 @@ const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams
     )}
 
     <div class="rezept">
-      <section class="zutaten" aria-labelledby="zutaten">
+      <section class="zutaten blatt" aria-labelledby="zutaten">
         <h2 id="zutaten">Zutaten</h2>
         {portionen === '?' ? (
           <p><span class="platzhalter">?</span> {ergebnis}</p>
@@ -87,10 +96,15 @@ const filterLink = (name: string, wert: string) => pfad(`/?${new URLSearchParams
       </section>
     </div>
   </article>
+  <nav class="leiste" aria-label="Im Rezept" hidden><a href="#zutaten">Zutaten</a><a href="#zubereitung">Zubereitung</a></nav>
 </Layout>
 
 <script>
   import { skaliereMenge } from '../../lib/mengen.ts';
+
+  // Die Leiste erscheint erst, wenn der Rezeptkopf aus dem Bild ist.
+  const leiste = document.querySelector<HTMLElement>('.leiste')!;
+  new IntersectionObserver(([kopf]) => (leiste.hidden = kopf!.isIntersecting)).observe(document.querySelector('.held')!);
 
   const rechner = document.querySelector<HTMLElement>('.portionen');
   if (rechner) starte(rechner);

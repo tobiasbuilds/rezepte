@@ -1,142 +1,232 @@
 :root {
-  --grund: #f7f9f7;
-  --flaeche: #e7eeea;
-  --text: #17211c;
-  --leise: #52615a;
-  --linie: #c6d2cb;
-  --akzent: #17644a;
-  --auf-akzent: #fff;
-  --schmuck: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --grund: #12403f;
+  --feld: #1d5250;
+  --creme: #faf3e4;
+  --gold: #e6b071;
+  --tinte: #17302f;
+
+  --text: var(--creme);
+  --leise: #b7cfc8;
+  --linie: #336361;
+  --akzent: var(--gold);
+  --auf-akzent: #0f3534;
+  --schmuck: 'Marcellus', Georgia, serif;
+  color-scheme: dark;
 }
-@media screen and (prefers-color-scheme: dark) {
-  :root {
-    --grund: #121815;
-    --flaeche: #202a25;
-    --text: #e8eeea;
-    --leise: #a3b2aa;
-    --linie: #37453e;
-    --akzent: #7fd0ae;
-    --auf-akzent: #0d1f17;
-  }
+
+/* Cremefarbene Flächen auf dem petrolfarbenen Grund */
+.blatt, .etikett, .dauer, .liste a, .leiste a {
+  --text: var(--tinte);
+  --leise: #4d6664;
+  --linie: #e2d5bb;
+  --akzent: var(--grund);
+  --auf-akzent: var(--creme);
+  background: var(--creme);
+  color: var(--text);
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
 body {
   margin: 0 auto;
-  max-width: 62rem;
+  max-width: 70rem;
   padding: 0 1.125rem 4rem;
   background: var(--grund);
   color: var(--text);
-  font: 1.125rem/1.55 system-ui, sans-serif;
+  font: 1.125rem/1.55 'Hanken Grotesk Variable', system-ui, sans-serif;
   overflow-wrap: break-word;
 }
-h1, h2, h3 { font-family: var(--schmuck); line-height: 1.15; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2rem, 8vw, 3.25rem); font-weight: 700; letter-spacing: -0.02em; }
+h1, h2, h3 { font-family: var(--schmuck); font-weight: 400; line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 8.6vw, 3.5rem); line-height: 1.04; hyphens: auto; }
 h2 { font-size: 1.5rem; }
-h3 { font-size: 1.125rem; margin-top: 1.5rem; }
+h3 { font-size: 1.35rem; margin-top: 1.5rem; }
 a { color: var(--akzent); text-underline-offset: 0.18em; }
 :focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
 button, input { font: inherit; color: inherit; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.kopf { padding: 0.75rem 0; margin-bottom: 1.5rem; }
-.kopf a { display: inline-block; padding: 0.5rem 0; font-family: var(--schmuck); font-weight: 600; text-decoration: none; }
+.kopf { padding: 0.75rem 0; }
+.kopf a { display: inline-block; padding: 0.5rem 0; font: 1.25rem var(--schmuck); color: inherit; text-decoration: none; }
+.einleitung { max-width: 60ch; margin: 0.75rem 0 0; }
+.dauer {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 1rem 0.45rem 0.7rem;
+  border-radius: 2rem; font-size: 1rem; font-weight: 500;
+}
+.dauer svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
 /* Startseite */
-.filter { display: grid; gap: 1rem; margin-top: 1.25rem; }
-.suche span, legend { display: block; padding: 0; margin-bottom: 0.35rem; font-size: 1rem; color: var(--leise); }
+.frage { margin-top: 0.75rem; font-size: clamp(2.6rem, 11.5vw, 5rem); }
+.frage span { display: block; color: var(--leise); }
+.frage + .einleitung { color: var(--leise); }
+.filter { display: grid; gap: 1rem; margin: 1.25rem 0 1.75rem; }
 .suche input {
-  width: 100%; min-height: 3rem; padding: 0 0.9rem;
-  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 0.5rem;
+  width: 100%; min-height: 3.5rem; padding: 0 1.4rem;
+  background: var(--feld); border: 0; border-radius: 2rem;
 }
-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.auswahl { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.auswahl label { position: relative; cursor: pointer; }
+.suche input::placeholder { color: var(--leise); opacity: 1; }
+/* Auf dem Handy eine Zeile zum Wischen, bis an den Bildschirmrand */
+.auswahl {
+  position: relative; display: flex; gap: 0.5rem;
+  margin: 0 -1.125rem; padding: 5px 1.125rem; overflow-x: auto; scrollbar-width: none;
+}
+.auswahl fieldset { display: contents; }
+.auswahl label { position: relative; flex: none; cursor: pointer; }
 .auswahl input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.auswahl span {
-  display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem;
-  border: 1px solid var(--linie); border-radius: 0.5rem; font-size: 1rem;
+.auswahl label span {
+  display: flex; align-items: center; min-height: 3rem; padding: 0 1.2rem;
+  background: var(--feld); border-radius: 2rem; font-size: 1rem; font-weight: 500;
 }
-.auswahl input:checked + span { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.auswahl input:checked + span { background: var(--akzent); color: var(--auf-akzent); }
 .auswahl input:focus-visible + span { outline: 3px solid var(--akzent); outline-offset: 2px; }
-.anzahl { margin: 1.5rem 0 0.5rem; color: var(--leise); font-size: 1rem; }
-.liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie); }
-.liste li { border-bottom: 1px solid var(--linie); }
-.liste a { display: block; padding: 1.1rem 0; color: inherit; text-decoration: none; }
-.liste a:hover h2 { color: var(--akzent); }
-.liste p { margin: 0.3rem 0 0; max-width: 60ch; }
-.liste a > p:not(.meta) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.liste .meta { color: var(--leise); font-size: 1rem; }
+
+.karten {
+  list-style: none; display: flex; gap: 0.9rem; margin: 0.9rem calc(50% - 50vw) 2.5rem; padding: 0 9vw;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.karten li { flex: 0 0 82vw; scroll-snap-align: center; }
+.karten a {
+  display: flex; flex-direction: column; align-items: start; height: 27rem; padding: 0.9rem;
+  background: var(--farbe); border: 1px solid #d9a463; border-radius: 2.25rem; color: inherit; text-decoration: none;
+}
+.karten a:focus-visible { outline-offset: -6px; }
+.karten a > svg { flex: 1; min-height: 0; width: 100%; padding: 0.4rem 0 1.3rem; }
+.etikett {
+  width: 100%; padding: 1.2rem 1.35rem; border-radius: 1.5rem;
+  box-shadow: inset 0 0 0 5px var(--creme), inset 0 0 0 6px #c08d4c;
+}
+.etikett h3 { margin: 0; font-size: 1.4rem; }
+.etikett p {
+  margin: 0.35rem 0 0; color: var(--leise); font-size: 1rem; line-height: 1.35;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+
+.anzahl { margin: 0.1rem 0 0.75rem; color: var(--leise); font-size: 1rem; }
+.liste { list-style: none; display: grid; gap: 0.6rem; margin: 0; padding: 0; }
+.liste a {
+  display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; align-items: center; height: 100%;
+  padding: 0.5rem; border-radius: 1.6rem; text-decoration: none;
+}
+.liste a:focus-visible { outline-color: var(--gold); }
+.liste svg { width: 100%; padding: 0.8rem; background: var(--farbe); border-radius: 1.2rem; }
+.liste h3 { margin: 0; padding-right: 0.6rem; font-size: 1.2rem; }
+.liste p { margin: 0.2rem 0 0; color: var(--leise); font-size: 1rem; line-height: 1.3; }
+:is(.liste, .karten) a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 #zuruecksetzen { background: none; border: 0; padding: 0.5rem 0; color: var(--akzent); text-decoration: underline; cursor: pointer; }
 
 /* Rezeptseite */
-.einleitung { max-width: 60ch; margin: 0.75rem 0 0; }
-.fakten { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1.25rem 0 2rem; }
+.held {
+  display: grid; margin: 0.25rem -0.4rem 1.25rem; padding: 0.9rem;
+  background: var(--farbe); border: 1px solid #d9a463; border-radius: 2.25rem;
+}
+.held > svg { width: 11rem; margin: 1rem auto 1.6rem; }
+.held .blatt { padding: 1.2rem; border-radius: 1.5rem; }
+.held .dauer { margin-bottom: 0.8rem; background: var(--grund); color: var(--creme); }
+.fakten { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin: 1.25rem 0 0; }
 .fakten dt { font-size: 1rem; color: var(--leise); }
-.fakten dd { margin: 0; }
+.fakten dd { margin: 0; font-weight: 500; }
 .tags { display: flex; flex-wrap: wrap; gap: 0 0.8rem; }
-.offen { margin: 0 0 2rem; padding: 1rem 1.25rem; border: 2px solid var(--akzent); border-radius: 0.75rem; }
-.offen h2 { font-size: 1.125rem; }
+.offen { margin: 0 -0.4rem 1.25rem; padding: 1.1rem 1.35rem; border: 1px solid var(--akzent); border-radius: 1.75rem; }
+.offen h2 { font-size: 1.35rem; }
 .offen p { margin: 0.4rem 0 0; }
+.offen ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .bearbeiten { display: inline-block; padding: 0.6rem 0 0.2rem; }
 .platzhalter {
   display: inline-block; min-width: 1.6em; padding: 0 0.4em; text-align: center; font-weight: 650;
   border: 2px dashed var(--akzent); border-radius: 0.35rem; color: var(--akzent);
 }
-.hinweis { margin: 0 0 1rem; color: var(--leise); font-size: 1rem; }
-.offen ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
-.rezept { display: grid; gap: 2.5rem; }
-.zutaten { background: var(--flaeche); border-radius: 0.75rem; padding: 1.25rem; }
+.rezept { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+.rezept h2 { font-size: 2rem; }
+.zutaten { margin: 0 -0.4rem; padding: 1.4rem 1.25rem; border-radius: 2rem; }
 .zutaten ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
 .zutaten li {
-  display: grid; grid-template-columns: 6rem 1fr; gap: 0.9rem;
-  padding: 0.5rem 0; border-bottom: 1px solid var(--linie);
+  display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.9rem; hyphens: auto;
+  padding: 0.55rem 0; border-bottom: 1px solid var(--linie);
 }
 .zutaten li:last-child { border-bottom: 0; }
 .zutaten .utensilien li { display: block; }
-.menge { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
-.portionen { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 1rem; }
-.portionen button, .portionen input {
-  height: 3rem; border: 1px solid var(--linie); border-radius: 0.5rem; background: var(--grund);
+.zutaten li > .platzhalter { justify-self: start; }
+.menge { font-weight: 650; font-variant-numeric: tabular-nums; }
+.portionen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.9rem 0 1rem; }
+.portionen button {
+  width: 3rem; height: 3rem; flex: none; border: 0; border-radius: 50%; background: var(--akzent); color: var(--auf-akzent);
+  font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation;
 }
-.portionen button { width: 3rem; font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
 .portionen button:disabled { opacity: 0.4; cursor: default; }
-.portionen input { width: 4rem; text-align: center; font-weight: 650; appearance: textfield; }
+.portionen input {
+  width: 4rem; height: 3rem; padding: 0; border: 0; border-radius: 0.5rem; background: none;
+  font: 2rem var(--schmuck); text-align: center; appearance: textfield;
+}
 .portionen input::-webkit-inner-spin-button { display: none; }
+.hinweis { margin: 0 0 1rem; color: var(--leise); font-size: 1rem; }
 .zubereitung { font-size: 1.25rem; }
 .zubereitung > :is(p, ol, ul) { max-width: 60ch; }
 .zubereitung ol { list-style: none; counter-reset: schritt; margin: 1rem 0 0; padding: 0; }
-.zubereitung ol > li { counter-increment: schritt; position: relative; padding: 0 0 1.4rem 2.75rem; }
+.zubereitung ol > li { counter-increment: schritt; position: relative; padding: 0 0 1.4rem 3.2rem; }
 .zubereitung ol > li::before {
   content: counter(schritt); position: absolute; left: 0; top: -0.1rem;
-  font: 700 1.6rem/1.3 var(--schmuck); color: var(--akzent);
+  display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  background: var(--akzent); color: var(--auf-akzent); font: 1.15rem/1 var(--schmuck);
 }
 .zubereitung > ul { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 1.125rem; }
 .zubereitung > ul li { margin-bottom: 0.4rem; }
 .quelle { font-size: 1rem; color: var(--leise); overflow-wrap: anywhere; }
 
-@media (min-width: 50rem) {
-  .rezept { grid-template-columns: 21rem 1fr; gap: 3.5rem; align-items: start; }
+/* Schwebende Leiste zum Springen, nur auf dem Handy */
+body:has(.leiste) { padding-bottom: 7rem; }
+.leiste {
+  position: fixed; bottom: max(1rem, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0;
+  display: flex; gap: 0.3rem; padding: 0.35rem; border-radius: 3rem; background: #0a2928;
 }
+.leiste a { padding: 0.65rem 1.3rem; border-radius: 2rem; font-weight: 500; text-decoration: none; }
+
+@media (min-width: 50rem) {
+  .filter { grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+  .auswahl { margin: 0; padding: 0; overflow: visible; }
+  .karten { padding: 0 max(1.125rem, calc(50vw - 33.875rem)) 0.75rem; scroll-snap-type: none; scrollbar-width: thin; scrollbar-color: var(--akzent) transparent; }
+  .karten li { flex-basis: 20rem; }
+  .liste { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0.9rem; }
+  .held { grid-template-columns: 1fr 24rem; margin-inline: 0; padding: 1.1rem; }
+  .held > svg { order: 1; width: 17rem; margin: auto; }
+  .held .blatt { padding: 2.2rem; }
+  .offen { margin-inline: 0; }
+  .rezept { grid-template-columns: 21rem 1fr; gap: 3.5rem; align-items: start; }
+  .zutaten { margin: 0; padding: 1.75rem; }
+  .zubereitung { padding-top: 1.75rem; }
+  body:has(.leiste) { padding-bottom: 4rem; }
+  .leiste { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media print {
   @page { margin: 1.5cm; }
-  :root { --grund: #fff; --flaeche: #fff; --text: #000; --leise: #333; --linie: #bbb; --akzent: #000; }
-  body { font-size: 11pt; padding: 0; max-width: none; }
+  :root, .blatt, .dauer, .etikett, .liste a, .held .dauer {
+    --grund: #fff; --text: #000; --leise: #333; --linie: #bbb; --akzent: #000; --auf-akzent: #fff;
+    background: none; color: #000; color-scheme: light;
+  }
+  body, body:has(.leiste) { font-size: 10.5pt; line-height: 1.4; padding: 0; max-width: none; background: none; }
   h1 { font-size: 22pt; }
-  h2 { font-size: 14pt; }
-  .kopf, .filter, .bearbeiten, .portionen button, .fakten div:has(.tags) { display: none; }
-  .fakten { margin: 0.75rem 0 1rem; }
+  .rezept h2 { font-size: 14pt; }
+  h3 { font-size: 12pt; margin-top: 0.6rem; break-after: avoid; }
+  .kopf, .filter, .ohne-filter, .bearbeiten, .leiste, .held > svg, .portionen button, .fakten div:has(.tags) { display: none !important; }
   a { color: inherit; text-decoration: none; }
-  .offen { margin: 0 0 1rem; padding: 0.3cm 0.4cm; border-width: 1px; }
-  .zubereitung > ul { font-size: 11pt; }
-  .rezept { display: grid; grid-template-columns: 7cm 1fr; gap: 1cm; align-items: start; }
-  .zutaten { padding: 0; }
-  .zutaten li { grid-template-columns: 2cm 1fr; padding: 0.15rem 0; break-inside: avoid; }
+  .held { display: block; margin: 0 0 1rem; padding: 0; border: 0; background: none; }
+  .held .blatt { padding: 0; }
+  .held .dauer { padding: 0; margin: 0 0 0.3rem; }
+  .fakten { margin-top: 0.4rem; }
+  .fakten div { display: flex; gap: 0.4rem; }
+  .fakten dt, .hinweis, .quelle { font-size: inherit; }
+  .offen { margin: 0 0 1rem; padding: 0.3cm 0.4cm; }
+  .rezept { grid-template-columns: 7cm 1fr; gap: 1cm; align-items: start; }
+  .zutaten { margin: 0; padding: 0; }
+  .zutaten ul { margin-top: 0.2rem; }
+  .zutaten li { grid-template-columns: 2cm 1fr; padding: 0.1rem 0; break-inside: avoid; }
   .portionen { margin: 0.4rem 0; }
-  .portionen input { width: auto; max-width: 3ch; height: auto; border: 0; padding: 0; text-align: left; }
-  .zubereitung { font-size: 11pt; }
+  .portionen input { width: auto; max-width: 3ch; height: auto; font: inherit; font-weight: 650; text-align: left; }
+  .zubereitung, .zubereitung > ul { padding-top: 0; font-size: inherit; }
   .zubereitung ol > li { padding: 0 0 0.6rem 1.8rem; break-inside: avoid; }
-  .zubereitung ol > li::before { font-size: 13pt; }
+  .zubereitung ol > li::before { display: block; width: auto; height: auto; background: none; color: #000; font-size: 13pt; }
   .quelle a::after { content: ' (' attr(href) ')'; }
 }

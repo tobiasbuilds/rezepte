@@ -6,6 +6,7 @@ Alle sichtbaren Texte sind auf Deutsch. Alle Rezepte sind vegan, das steht auf d
 - `src/content/rezepte/*.md`: ein Rezept pro Datei
 - `src/content.config.ts`: Zod-Schema, maßgeblich für das Format
 - `src/lib/mengen.ts`: Umrechnen und Runden für den Portionenrechner
+- `src/lib/motive.ts`: gezeichnete Motive und Kartenfarben, Zuordnung über den Dateinamen des Rezepts
 - Interne Links immer über `pfad()` aus `src/lib/rezepte.ts`, sonst fehlt die base `/rezepte/`
 
 Befehle: `npm ci`, `npm run dev`, `npm run build` (Typprüfung und Build), `npm test` (Mengenrechnung).
@@ -20,8 +21,9 @@ Wenn ein Rezept als Text, Foto oder Link kommt und "trag das ein" dazu gesagt wi
 2. **Vorhandene Werte ansehen:** `grep -hE '^(kategorie|tags):' src/content/rezepte/*.md | sort | uniq -c`. Kategorien und Tags in exakt dieser Schreibweise wiederverwenden, neue nur, wenn nichts passt.
 3. **Unklares klären:** Fehlende, unleserliche oder widersprüchliche Mengen, Portionen oder Temperaturen nie erfinden oder schätzen, sondern gesammelt nachfragen und erst danach eintragen. "Nach Geschmack" ist keine fehlende Menge. Ist ein Link nicht abrufbar, um den Text oder ein Foto bitten.
 4. **Datei anlegen** im Format unten. Die Zubereitung in eigenen Worten formulieren, nicht abschreiben, und die Quelle angeben.
-5. **Bauen:** `npm run build`. Bei Fehlern das Rezept korrigieren, nicht das Schema lockern.
-6. **Veröffentlichen:** committen (`Rezept: <Titel>`) und direkt auf `main` pushen, ohne Branch und Pull Request. Danach auf der echten Seite prüfen, siehe [PRUEFEN.md](PRUEFEN.md), und den Link zum Rezept schicken.
+5. **Motiv:** Passt ein vorhandenes Motiv, das Rezept in `src/lib/motive.ts` bei `jeRezept` eintragen, sonst im gleichen Stil ein neues zeichnen (flache Formen, nur die vorhandenen Goldtöne). Ohne Eintrag erscheint das Motiv der Kategorie.
+6. **Bauen:** `npm run build`. Bei Fehlern das Rezept korrigieren, nicht das Schema lockern.
+7. **Veröffentlichen:** committen (`Rezept: <Titel>`) und direkt auf `main` pushen, ohne Branch und Pull Request. Danach auf der echten Seite prüfen, siehe [PRUEFEN.md](PRUEFEN.md), und den Link zum Rezept schicken.
 
 ## Format
 

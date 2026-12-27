@@ -1,44 +1,68 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { alleRezepte, formatiereZeit, istUnvollstaendig, pfad } from '../lib/rezepte';
+import Dauer from '../components/Dauer.astro';
+import { motivFuer } from '../lib/motive';
+import { alleRezepte, formatiereZeit, pfad } from '../lib/rezepte';
 
 const rezepte = await alleRezepte();
 const sortiert = (werte: string[]) => [...new Set(werte)].sort((a, b) => a.localeCompare(b, 'de'));
 const kategorien = sortiert(rezepte.map((r) => r.data.kategorie));
 const tags = sortiert(rezepte.flatMap((r) => r.data.tags));
+const schnelle = rezepte.filter((r) => r.data.tags.includes('schnell') && typeof r.data.zeitMinuten === 'number');
 ---
 
 <Layout>
-  <h1>Alle Rezepte</h1>
-  <p class="einleitung">Unsere Rezepte zum Mitkochen. <strong>Hier ist alles vegan.</strong></p>
+  <h1 class="frage"><span>Was kochen wir</span> heute?</h1>
+  <p class="einleitung">Unsere Rezepte zum Mitkochen. Hier ist alles vegan.</p>
 
   <form id="filter" class="filter" role="search" hidden>
     <label class="suche">
-      <span>Suche</span>
-      <input type="search" name="suche" placeholder="Titel oder Zutat" autocomplete="off" />
+      <span class="nur-vorlesen">Suche</span>
+      <input type="search" name="suche" placeholder="Rezept oder Zutat suchen" autocomplete="off" />
     </label>
-    <fieldset>
-      <legend>Kategorie</legend>
-      <div class="auswahl">
+    <div class="auswahl">
+      <fieldset>
+        <legend class="nur-vorlesen">Kategorie</legend>
         <label><input type="radio" name="kategorie" value="" checked /><span>Alle</span></label>
         {kategorien.map((k) => <label><input type="radio" name="kategorie" value={k} /><span>{k}</span></label>)}
-      </div>
-    </fieldset>
-    {tags.length > 0 && (
-      <fieldset>
-        <legend>Tags</legend>
-        <div class="auswahl">
-          {tags.map((t) => <label><input type="checkbox" name="tag" value={t} /><span>{t}</span></label>)}
-        </div>
       </fieldset>
-    )}
+      {tags.length > 0 && (
+        <fieldset>
+          <legend class="nur-vorlesen">Tags</legend>
+          {tags.map((t) => <label><input type="checkbox" name="tag" value={t} /><span>{t}</span></label>)}
+        </fieldset>
+      )}
+    </div>
   </form>
 
+  {schnelle.length > 0 && (
+    <section class="ohne-filter" aria-labelledby="schnelle">
+      <h2 id="schnelle">Schnell gemacht</h2>
+      <ul class="karten">
+        {schnelle.map(({ id, data }) => {
+          const motiv = motivFuer(id, data.kategorie);
+          return <li>
+            <a href={pfad(`/rezept/${id}/`)} style={`--farbe: ${motiv.farbe}`}>
+              <Dauer minuten={data.zeitMinuten as number} />
+              <svg viewBox="0 0 100 100" aria-hidden="true" set:html={motiv.svg} />
+              <div class="etikett">
+                <h3>{data.titel}</h3>
+                {data.beschreibung && <p>{data.beschreibung}</p>}
+              </div>
+            </a>
+          </li>;
+        })}
+      </ul>
+    </section>
+  )}
+
+  <h2 class="ohne-filter">Alle Rezepte</h2>
   <p id="anzahl" class="anzahl" role="status">{rezepte.length} {rezepte.length === 1 ? 'Rezept' : 'Rezepte'}</p>
 
   <ul class="liste">
     {rezepte.map((rezept) => {
       const { id, data } = rezept;
+      const motiv = motivFuer(id, data.kategorie);
       return <li
         data-kategorie={data.kategorie}
         data-tags={JSON.stringify(data.tags)}
@@ -50,17 +74,12 @@ const tags = sortiert(rezepte.flatMap((r) => r.data.tags));
           ...data.zutaten.flatMap((g) => g.zutaten.map((z) => z.name)),
         ].filter(Boolean).join(' ')}
       >
-        <a href={pfad(`/rezept/${id}/`)}>
-          <h2>{data.titel}</h2>
-          {data.beschreibung && <p>{data.beschreibung}</p>}
-          <p class="meta">
-            {[
-              data.kategorie,
-              data.zeitMinuten && data.zeitMinuten !== '?' && formatiereZeit(data.zeitMinuten),
-              data.schwierigkeit !== '?' && data.schwierigkeit,
-              istUnvollstaendig(rezept) && 'noch unvollständig',
-            ].filter(Boolean).join(', ')}
-          </p>
+        <a href={pfad(`/rezept/${id}/`)} style={`--farbe: ${motiv.farbe}`}>
+          <svg viewBox="0 0 100 100" aria-hidden="true" set:html={motiv.svg} />
+          <div>
+            <h3>{data.titel}</h3>
+            {typeof data.zeitMinuten === 'number' && <p>{formatiereZeit(data.zeitMinuten)}</p>}
+          </div>
         </a>
       </li>;
     })}
@@ -103,6 +122,9 @@ const tags = sortiert(rezepte.flatMap((r) => r.data.tags));
     }
     anzahl.textContent = `${treffer} ${treffer === 1 ? 'Rezept' : 'Rezepte'}`;
     leer.hidden = treffer > 0;
+    // Beim Suchen und Filtern zählt nur die Trefferliste.
+    const gefiltert = !!suche || !!kategorie || tags.length > 0;
+    for (const el of document.querySelectorAll<HTMLElement>('.ohne-filter')) el.hidden = gefiltert;
 
     // Filter in der URL halten: teilbar, und "Zurück" vom Rezept stellt sie wieder her.
     const q = new URLSearchParams();

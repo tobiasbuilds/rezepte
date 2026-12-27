@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/marcellus';
+import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
 import { pfad } from '../lib/rezepte';
 
@@ -16,7 +17,8 @@ const { titel, beschreibung } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#12403f" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href={pfad('/favicon.svg')} />
     <title>{titel ? `${titel} – Familienrezepte` : 'Familienrezepte'}</title>
     {beschreibung && <meta name="description" content={beschreibung} />}

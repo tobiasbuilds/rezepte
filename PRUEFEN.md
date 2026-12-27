@@ -51,7 +51,7 @@ Immer: Die Änderung ist sichtbar, die Seite meldet 200 und keine Fehler, der Sc
 | Rezept gelöscht oder umbenannt | Weg von der Startseite, die alte Adresse zeigt die 404-Seite. |
 | Portionenrechner | Plus, Minus und direkte Eingabe. Mengen mit Komma, Zutaten ohne Menge und `?` bleiben unverändert. |
 | Suche und Filter | Treffer, kein Treffer, Zurücksetzen und "Zurück" vom Rezept. |
-| Gestaltung | Startseite und ein langes Rezept: Handy, Desktop, Dark Mode und Druckansicht. |
+| Gestaltung | Startseite und ein langes Rezept: Handy, Desktop und Druckansicht (die Seite ist immer dunkel, es gibt keinen hellen Modus). |
 
 ## 5. Ergebnis melden
 
