@@ -19,7 +19,7 @@ zutaten:
       - { name: braune Champignons, menge: 400, einheit: g }
       - { name: Karotten, menge: 4 }
       - { name: Gemüsezwiebel, menge: 1 }
-      - { name: Räuchertofu, menge: 175, einheit: g }
+      - { name: "Räuchertofu (z. B. Rewe Bio Räuchertofu)", menge: 175, einheit: g }
       - { name: Öl zum Anbraten, menge: 2, einheit: EL }
       - { name: Tomatenmark, menge: 3, einheit: EL }
       - { name: Sojasoße, menge: 2, einheit: EL }
