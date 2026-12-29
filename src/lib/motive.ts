@@ -29,6 +29,10 @@ const motive = {
   zitrone: { farbe: '#21506a', svg: '<path d="M10 62C2 36 22 12 50 14c8 0 14-6 22-4 4 1 4 7 8 11 18 18 14 50-8 62-12 6-22 2-32 2S16 84 10 62z" fill="#f3d3a4"/><circle cx="48" cy="50" r="29" fill="#f9e9cd"/><path d="M48 46l-8-19c5-3 11-3 16 0zM52 48l8-19c5 2 9 6 11 11zM53 52l20-8c2 5 2 11 0 16zM51 55l19 9c-2 5-6 9-11 11zM47 56l8 20c-5 2-11 2-16 0zM44 54l-8 19c-5-2-9-6-11-11zM43 50l-20 8c-2-5-2-11 0-16zM45 47l-19-9c2-5 6-9 11-10z" fill="#f0c88f"/>' },
   topf: { farbe: '#1d3352', svg: '<path d="M12 38h76v44c0 6-4 10-10 10H22c-6 0-10-4-10-10zM2 46h12v10H2zM86 46h12v10H86z" fill="#e2a863"/><path d="M8 26h84v10H8zM42 14h16v12H42z" fill="#f2ce9a"/>' },
   kuchen: { farbe: '#74324a', svg: '<path d="M8 44L78 20c10 4 14 14 14 24z" fill="#faeed6"/><path d="M8 44h84v44H8z" fill="#f2cf9d"/><path d="M8 60h84v10H8z" fill="#da9d58"/><circle cx="66" cy="20" r="9" fill="#e2a863"/>' },
+  brot: {
+    farbe: '#5a3b2a',
+    svg: '<path fill="#e2a863" d="M8 58C8 36 26 24 50 24s42 12 42 34c0 13-9 20-21 20H29C17 78 8 71 8 58z"/><path fill="#bf8447" d="M8 58c0 13 9 20 21 20h42c12 0 21-7 21-20 0 8-9 12-21 12H29C17 70 8 66 8 58z"/><path fill="#faeed6" d="M22 53c14-15 38-20 58-13-18 0-38 5-52 17-3 2-8-1-6-4z"/><path fill="#f2cf9d" d="M44 60c8-6 20-9 32-7-10 1-19 4-27 9-3 2-8 0-5-2z"/>',
+  },
 } satisfies Record<string, Motiv>;
 
 type Name = keyof typeof motive;
@@ -52,6 +56,7 @@ const jeRezept: Record<string, Name> = {
   'ruehrei-just-egg': 'pfanne',
   'ruehrei-tofu': 'tofu',
   salat: 'salat',
+  sauerteigbrot: 'brot',
   'spicy-tomaten-nudeln': 'tomate',
   'spinat-spaetzle-pfanne': 'spinat',
   wraps: 'wrap',
